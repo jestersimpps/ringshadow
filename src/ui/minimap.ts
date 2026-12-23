@@ -3,6 +3,7 @@ import type { PlayerId } from '@sim/types'
 import type { World } from '@sim/world'
 import { MAP_THEMES, playerCss, type MapTheme } from '@render/palette'
 import type { Stage } from '@render/stage'
+import { plannedSites } from '@sim/placement'
 
 interface Ping {
   x: number
@@ -66,6 +67,7 @@ export class Minimap {
         const live = world.combatant(g.id)
         if (!live || !this.stage.sees(live)) this.block(g.x, g.y, g.def.size, `${playerCss(g.owner)}99`, k)
       }
+      for (const site of plannedSites(world, player.id)) this.outline(site.x, site.y, site.def.size, playerCss(player.id), k)
     }
     for (const u of world.units) {
       if (!this.stage.sees(u)) continue
@@ -81,6 +83,13 @@ export class Minimap {
     this.ctx.fillRect(x * k - s / 2 - 1.5, y * k - s / 2 - 1.5, s + 3, s + 3)
     this.ctx.fillStyle = color
     this.ctx.fillRect(x * k - s / 2, y * k - s / 2, s, s)
+  }
+
+  private outline(x: number, y: number, size: number, color: string, k: number): void {
+    const s = size * k * 0.96
+    this.ctx.lineWidth = 2
+    this.ctx.strokeStyle = color
+    this.ctx.strokeRect(x * k - s / 2, y * k - s / 2, s, s)
   }
 
   private dot(x: number, y: number, radius: number, color: string): void {

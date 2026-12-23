@@ -42,6 +42,8 @@ The full test suite needs them too.
 | `npm test` | Runs all tests |
 | `npm run build` | Type check and production build of every page |
 | `npm run build:site` | The game and field guide only, in `dist-site` |
+| `npx tsx scripts/clips.ts units=linesman` | Films a unit's field guide clips in the game engine (needs `npm run sprites` and ffmpeg) |
+| `npx tsx scripts/clips-sites.ts sites=muster` | The same for a building |
 | `npm run simulate` | Plays computer matches without graphics |
 | `npm run snapshot` | Renders a picture of a match from the command line |
 

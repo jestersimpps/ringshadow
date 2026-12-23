@@ -1,11 +1,12 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { FACTION_IDS, UNITS } from '@sim/factions'
-import { PERFORMANCES } from '@guide/effects'
+import { GUIDE_BUILDINGS } from '@guide/buildings'
+import { buildingClips, unitClips } from '@guide/clips'
+import { FIELDS } from '@guide/fields'
 import { ALL_UNITS, duelScore, findUnit, isPlayable, ROSTER } from '@guide/roster'
-import { castOf, Scene } from '@guide/stage/scene'
-import { framesOf, Sprite } from '@guide/stage/sprite'
-import type { ActionId } from '@guide/types'
+import { stillUrl } from '@guide/stills'
+import { BUILDINGS, FACTION_IDS, UNITS, UPGRADES } from '@sim/factions'
+import { MAP_INFO } from '@sim/map'
 
 describe('field guide', () => {
   it('covers every playable unit once, under the name the game uses', () => {
@@ -38,30 +39,38 @@ describe('field guide', () => {
   })
 })
 
-const STEP = 1 / 60
-const PATIENCE = 20
-const ACTIONS: ActionId[] = ['move', 'attack', 'special', 'fall']
+describe('field guide clips', () => {
+  const file = (source: string): string => `public${source}`
 
-describe('field guide animations', () => {
-  it('has painted frames for every unit and everything it acts with', () => {
-    for (const id of new Set(ALL_UNITS.flatMap((u) => castOf(u.id)))) {
-      expect(framesOf(id), id).toBeDefined()
-      expect(existsSync(`public/guide/act/${id}.webp`), id).toBe(true)
-    }
+  it.each(ALL_UNITS)('$id has every scene it describes', (unit) => {
+    const clips = unitClips(unit)
+    expect(clips.map((c) => c.id)).toEqual(expect.arrayContaining(['move', 'fall']))
+    for (const path of clips.flatMap((c) => [c.source, c.poster])) expect(existsSync(file(path)), path).toBe(true)
   })
 
-  it.each(ALL_UNITS.map((u) => u.id))('%s plays every action to its end', (id) => {
-    const scene = new Scene(id, new Map(castOf(id).map((c) => [c, new Sprite(framesOf(c), {} as CanvasImageSource)])))
-    for (const action of ACTIONS) {
-      scene.start(action)
-      let seconds = 0
-      while (!scene.finished && seconds < PATIENCE) {
-        scene.advance(STEP)
-        seconds += STEP
-        expect(scene.isSound, `${id} ${action} at ${seconds.toFixed(2)}`).toBe(true)
-      }
-      expect(scene.finished, `${id} ${action}`).toBe(true)
-      if (action === 'attack' && !PERFORMANCES[id].helps && PERFORMANCES[id].target !== 'ore') expect(scene.targetDefeated, `${id} defeats its target`).toBe(true)
-    }
+  it.each(GUIDE_BUILDINGS)('$id goes up, works and falls', (building) => {
+    const clips = buildingClips(building)
+    expect(clips).toHaveLength(3)
+    for (const path of clips.flatMap((c) => [c.source, c.poster])) expect(existsSync(file(path)), path).toBe(true)
+  })
+
+  it('has a picture for every unit and every map', () => {
+    for (const { id } of ALL_UNITS) expect(existsSync(file(stillUrl(id))), id).toBe(true)
+    for (const id of Object.keys(MAP_INFO)) for (const name of [id, `${id}-plan`]) expect(existsSync(`public/guide/map/${name}.webp`), name).toBe(true)
+  })
+})
+
+describe('field guide buildings', () => {
+  it('covers every building once', () => {
+    expect(GUIDE_BUILDINGS.map((b) => b.id).sort()).toEqual(Object.keys(BUILDINGS).sort())
+  })
+
+  it('lists every upgrade under the building that researches it', () => {
+    const listed = GUIDE_BUILDINGS.flatMap((b) => BUILDINGS[b.id].researches)
+    expect([...new Set(listed)].sort()).toEqual(Object.keys(UPGRADES).sort())
+  })
+
+  it('has a story and advice for every map', () => {
+    expect(Object.keys(FIELDS).sort()).toEqual(Object.keys(MAP_INFO).sort())
   })
 })

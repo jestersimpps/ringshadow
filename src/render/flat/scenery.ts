@@ -7,6 +7,7 @@ import { AMBER, FACTION_LIGHT, JADE, SOOT, chance, near } from '@render/flat/can
 import { COS, SIN, LANDMARKS } from '@render/flat/field'
 import { DISTRICTS, FLAT, GIANTS, habitatOf, PLACES, SKYLINE, SPILL, type Habitat } from '@render/flat/places'
 import { LAYER, WHITE, type Figure } from '@render/flat/painter'
+import { GREEN, Plots, RED } from '@render/flat/plots'
 import type { FlatStage } from '@render/flat/stage'
 import { BUILDINGS } from '@sim/factions'
 import type { GameMap } from '@sim/map'
@@ -19,9 +20,6 @@ export interface SiteGhost {
   y: number
   valid: boolean
 }
-
-const GREEN: Tint = [0.46, 1.3, 0.65]
-const RED: Tint = [1.55, 0.31, 0.24]
 
 export interface Prop {
   id: string
@@ -177,6 +175,7 @@ export const scatter = (map: GameMap): Prop[] => {
 export class Scenery {
   private readonly props: Prop[]
   private readonly damage = new Map<EntityId, { hp: number; flash: number }>()
+  private readonly plots: Plots
   readonly buildings: Buildings
 
   constructor(
@@ -187,6 +186,7 @@ export class Scenery {
     this.props = scatter(on.world.map)
     on.lamps.bake(on.world.map.id, this.props)
     this.buildings = new Buildings(on, atlas, tints)
+    this.plots = new Plots(on, (id, x, z, look) => this.place(id, x, z, { shade: 0, ...look }))
   }
 
   private place(id: string, x: number, z: number, options: Partial<Figure>): void {
@@ -396,18 +396,14 @@ export class Scenery {
     for (const id of this.damage.keys()) if (!world.combatant(id)) this.damage.delete(id)
     this.buildings.drawRuins(dt)
     this.buildings.forget()
-    if (!site || !player) return
+    if (!player) return
+    this.plots.planned(player)
+    if (!site) return
     const { id, x, y: z, valid } = site
     const def = BUILDINGS[id],
       h = def.size / 2
-    const tint = valid ? GREEN : RED
-    this.place(id, x, z, { tint, fade: 0.65, shade: 0, order: LAYER.shot })
-    const y = this.on.groundAt(x, z) + 0.1
-    for (const side of [-h, h]) {
-      const beam = { name: 'ray' as const, order: LAYER.shot, tint, additive: 0.9, fade: 1, thick: 0.11 }
-      this.on.painter.line([x - h, y, z + side], [x + h, y, z + side], beam)
-      this.on.painter.line([x + side, y, z - h], [x + side, y, z + h], beam)
-    }
+    this.place(id, x, z, { tint: valid ? GREEN : RED, fade: 0.65, shade: 0, order: LAYER.shot })
+    this.plots.preview(player, site)
     if (def.detect) this.ring(x, z, h + def.detect, JADE, 0.5)
     if (def.weapon) this.ring(x, z, h + def.weapon.range, RED, 0.55)
   }

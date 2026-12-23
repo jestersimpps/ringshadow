@@ -8,8 +8,8 @@ import { Stage, type SpriteArt } from '@render/stage'
 import { AiController, type Difficulty } from '@sim/ai'
 import { ABILITIES, BUILDINGS, FACTIONS, UPGRADES } from '@sim/factions'
 import type { MapId } from '@sim/map'
-import { canPlace, snapSite, ventAt } from '@sim/placement'
-import type { Command, DenyReason, Entity, EntityId, FactionId, PlayerId, SimEvent, Unit } from '@sim/types'
+import { canPlace, overlaps, plannedSites, snapSite, ventAt } from '@sim/placement'
+import type { BuildingId, Command, DenyReason, Entity, EntityId, FactionId, PlayerId, SimEvent, Unit, Vec2 } from '@sim/types'
 import { DT, World } from '@sim/world'
 import { el } from '@ui/dom'
 import { Hud } from '@ui/hud/hud'
@@ -61,7 +61,7 @@ export class Session {
   private accumulator = 0
   private hudClock = 0
   private mapClock = 0
-  private pointer = { x: -1, y: -1, inside: false }
+  private pointer = { x: -1, y: -1, inside: false, shift: false }
   private drag: { x: number; y: number; button: number; focusX: number; focusZ: number } | null = null
   private lastClick = { at: 0, id: 0 }
   private lastRecall = { at: 0, slot: -1 }
@@ -193,8 +193,7 @@ export class Session {
     switch (e.kind) {
       case 'denied':
         if (!mine) return
-        this.sound.ui('deny')
-        this.hud.toast(DENIALS[e.reason], 'warn')
+        this.refuse(e.reason)
         if (e.reason === 'iron' || e.reason === 'phosphor' || e.reason === 'roster') this.hud.shortage(e.reason)
         return
       case 'underAttack':
@@ -351,7 +350,7 @@ export class Session {
   }
 
   private pointerMove(e: PointerEvent): void {
-    this.pointer = { x: e.clientX, y: e.clientY, inside: true }
+    this.pointer = { x: e.clientX, y: e.clientY, inside: true, shift: e.shiftKey }
     if (!this.drag) return
     if (this.drag.button === 1) {
       const k = (this.stage.distance * 0.65) / window.innerHeight
@@ -502,13 +501,34 @@ export class Session {
   private placeAt(building: keyof typeof BUILDINGS, x: number, y: number, queue: boolean): void {
     const site = this.siteFor(building, x, y)
     const workers = this.selection.ownUnits.filter((u) => u.def.role === 'worker').map((u) => u.id)
+    if (this.isStaked(building, site, queue)) {
+      this.refuse('placement')
+      return
+    }
+    const fits = this.fits(building, site, queue)
     this.issue({ kind: 'place', units: workers, building, x: site.x, y: site.y, queue })
-    const viewer = this.config.viewer
-    if (viewer === null || !canPlace(this.world, this.world.player(viewer), building, site.x, site.y)) return
+    if (!fits) return
     this.sound.ui('place')
     if (queue) return
     this.building = false
     this.setMode({ kind: 'normal' })
+  }
+
+  private refuse(reason: DenyReason): void {
+    this.sound.ui('deny')
+    this.hud.toast(DENIALS[reason], 'warn')
+  }
+
+  private isStaked(building: BuildingId, at: Vec2, queue: boolean): boolean {
+    const { viewer } = this.config
+    if (viewer === null) return false
+    const replaced = new Set(queue ? [] : this.selection.ownUnits.map((u) => u.id))
+    return plannedSites(this.world, viewer).some((site) => !replaced.has(site.builder) && overlaps(site, { ...at, def: BUILDINGS[building] }))
+  }
+
+  private fits(building: BuildingId, at: Vec2, queue: boolean): boolean {
+    const { viewer } = this.config
+    return viewer !== null && canPlace(this.world, this.world.player(viewer), building, at.x, at.y) && !this.isStaked(building, at, queue)
   }
 
   private siteFor(building: keyof typeof BUILDINGS, x: number, y: number): { x: number; y: number } {
@@ -526,7 +546,7 @@ export class Session {
     }
     const g = this.worldAt(this.pointer.x, this.pointer.y)
     const at = this.siteFor(this.mode.building, g.x, g.y)
-    this.stage.site = { id: this.mode.building, x: at.x, y: at.y, valid: canPlace(this.world, this.world.player(viewer), this.mode.building, at.x, at.y) }
+    this.stage.site = { id: this.mode.building, x: at.x, y: at.y, valid: this.fits(this.mode.building, at, this.pointer.shift) }
   }
 
   private updateHover(): void {

@@ -1,4 +1,4 @@
-import type { FactionId, UnitId } from '@sim/types'
+import type { BuildingId, FactionId, UnitId, UpgradeId } from '@sim/types'
 
 export type GuideId = Exclude<UnitId, 'larva' | 'door'>
 export type ActionId = 'move' | 'attack' | 'special' | 'fall'
@@ -11,6 +11,7 @@ export interface Matchup {
 export interface ActionNote {
   name: string
   text: string
+  upgrade?: UpgradeId
 }
 
 export interface GuideUnit {
@@ -23,7 +24,24 @@ export interface GuideUnit {
   story: string
   beats: Matchup[]
   losesTo: Matchup[]
-  actions: Record<ActionId, ActionNote>
+  actions: Record<'move' | 'fall', ActionNote> & Partial<Record<'attack' | 'special', ActionNote>>
+}
+
+export type SiteStage = 'rise' | 'work' | 'ruin'
+
+export interface GuideBuilding {
+  id: BuildingId
+  purpose: string
+  stages: Record<SiteStage, string>
+}
+
+export interface Clip {
+  id: string
+  name: string
+  kind: string
+  text: string
+  source: string
+  poster: string
 }
 
 export interface GuideFaction {

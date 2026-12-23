@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:site": "tsc --noEmit && vite build --config vite.site.config.ts && tsx scripts/release.ts",
+    "build:site": "tsc --noEmit && vite build --config vite.site.config.ts --mode site && tsx scripts/release.ts",
     "build:guide": "tsc --noEmit && vite build --config vite.guide.config.ts --mode guide && cp -R public/guide dist-guide/guide && mv dist-guide/guide.html dist-guide/index.html",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

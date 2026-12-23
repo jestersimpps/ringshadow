@@ -4,6 +4,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { Session, type MatchConfig } from '@app/session'
 import type { Settings } from '@app/settings'
 import { SoundSystem } from '@audio/sound'
+import { BUILDINGS } from '@sim/factions'
+import { overlaps, plannedSites, snapSite } from '@sim/placement'
 import type { Building } from '@sim/types'
 import { endScreen, mainMenu, pauseMenu } from '@ui/menu'
 import { diskMatch } from '../scripts/sheets'
@@ -137,8 +139,38 @@ describe('a player at the controls', () => {
     frames(0.1)
     expect(session.stage.site?.valid).toBe(true)
     pointer(canvas, 'pointerdown', sx, sy)
+    frames(0.1)
+    expect(plannedSites(session.world, 0).map((site) => site.def.id)).toEqual(['billet'])
     frames(8)
     expect(session.world.buildings.some((b) => b.owner === 0 && b.def.id === 'billet')).toBe(true)
+    expect(plannedSites(session.world, 0)).toHaveLength(0)
+  })
+
+  it('refuses a plot that overlaps one already marked', () => {
+    session.world.player(0).iron = 800
+    const [first, second] = session.world.units.filter((u) => u.owner === 0)
+    const home = hq()
+    const mid = session.world.map.size / 2
+    const a = Math.atan2(mid - home.y, mid - home.x)
+    const at = snapSite(BUILDINGS.billet, home.x + Math.cos(a) * 7, home.y + Math.sin(a) * 7)
+    session.world.issue(0, { kind: 'place', units: [first!.id], building: 'billet', x: at.x, y: at.y, queue: false })
+    frames(0.1)
+    expect(plannedSites(session.world, 0)).toMatchObject([{ ...at, builder: first!.id }])
+    click(second!.x, second!.y)
+    frames(0.1)
+    key('KeyZ')
+    frames(0.1)
+    key('KeyW')
+    session.stage.lookAt(home.x, home.y)
+    frames(0.1)
+    const [sx, sy] = screen(at.x, at.y, 0)
+    pointer(window, 'pointermove', sx, sy)
+    session.frame(0.02)
+    expect(session.stage.site && overlaps({ ...session.stage.site, def: BUILDINGS.billet }, { ...at, def: BUILDINGS.billet })).toBe(true)
+    expect(session.stage.site?.valid).toBe(false)
+    pointer(canvas, 'pointerdown', sx, sy)
+    frames(0.1)
+    expect(plannedSites(session.world, 0).filter((site) => site.builder === second!.id)).toHaveLength(0)
   })
 
   it('stores and recalls a control group', () => {

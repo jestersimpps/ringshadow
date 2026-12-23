@@ -6,7 +6,7 @@ import { FACTION_IDS } from '@sim/factions'
 import { el } from '@ui/dom'
 
 const entry = (unit: GuideUnit): HTMLElement =>
-  el('li', '', link('nav-unit', unitHref(unit), el('span', 'nav-thumb', still(unit, 30)), el('span', 'nav-name', unit.name), isPlayable(unit.id) ? null : el('span', 'nav-tag', 'Test only')))
+  el('li', '', link('nav-unit', unitHref(unit), el('span', 'nav-thumb', still(unit, 30)), el('span', 'nav-name', unit.name), isPlayable(unit.id) ? null : el('span', 'nav-tag', 'Not yet')))
 
 
 export class Nav {
@@ -31,7 +31,7 @@ export class Nav {
       nothing.hidden = groups.some((g) => !g.hidden)
     }
     const play = GUIDE_ONLY ? null : link('nav-page', './index.html', 'Play the game')
-    const pages = el('div', 'nav-pages', link('nav-page', '#/', 'Overview'), link('nav-page', '#/clash', 'Who meets whom'), link('nav-page', '#/weapons', 'Weapon physics'), link('nav-page', '#/matchups', 'Test fights'), play)
+    const pages = el('div', 'nav-pages', link('nav-page', '#/', 'Overview'), link('nav-page', '#/buildings', 'Buildings and upgrades'), link('nav-page', '#/maps', 'Maps'), link('nav-page', '#/clash', 'Who meets whom'), link('nav-page', '#/weapons', 'How weapons work'), link('nav-page', '#/matchups', 'Test fights'), play)
     this.drawer.append(el('summary', '', 'All units'), search, nothing, ...groups)
     this.drawer.open = !matchMedia('(max-width: 960px)').matches
     this.root.append(link('nav-title', '#/', 'Ringshadow'), pages, this.drawer)

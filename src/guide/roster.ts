@@ -21,7 +21,10 @@ const trained = new Set(Object.values(BUILDINGS).flatMap((b) => b.trains))
 
 export const isPlayable = (id: GuideId): boolean => trained.has(id)
 
-export const GUIDE_ONLY = import.meta.env.MODE === 'guide'
+const MODE = import.meta.env?.MODE
+
+export const GUIDE_ONLY = MODE === 'guide'
+export const HAS_PROVING_GROUND = !GUIDE_ONLY && MODE !== 'site'
 
 export const duelScore = (a: GuideId, b: GuideId): number | null => scores[a]?.[b] ?? null
 

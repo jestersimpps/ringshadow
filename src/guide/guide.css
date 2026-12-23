@@ -77,8 +77,8 @@ main > article { max-width: 1240px; margin: 0 auto; }
 .unit-summary { max-width: 62ch; font-size: 19px; line-height: 1.4; }
 .status { padding: 0 8px 1px; border: 1px dashed currentColor; border-radius: 3px; color: var(--soft); font-size: 15px; }
 .status.live { border-style: solid; color: var(--won); }
-.stage { display: grid; aspect-ratio: 1100 / 481; border-radius: 4px; overflow: hidden; background: var(--ground) center / cover; }
-.field { width: 100%; height: 100%; display: block; }
+.stage { display: grid; aspect-ratio: 1120 / 490; border-radius: 4px; overflow: hidden; background: var(--ground) center / cover; }
+.field { width: 100%; height: 100%; display: block; object-fit: cover; }
 .stage-error { align-self: center; justify-self: center; padding: 12px 18px; background: var(--ink); }
 .action-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .action-list, .stage-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -176,21 +176,41 @@ th a:hover { color: var(--accent); }
 .weapon-rules dt { font: 600 21px/1.25 'Barlow Condensed', sans-serif; }
 .weapon-rules dd { margin-top: 4px; color: var(--soft); font-size: 16px; line-height: 1.45; }
 .weapon-side { color: var(--accent); }
-.weapon-table { table-layout: fixed; min-width: 760px; }
-.weapon-table th:first-child { width: 250px; }
-.weapon-table th, .weapon-table td { vertical-align: middle; line-height: 1.45; }
-.weapon-name { display: flex; align-items: center; gap: 14px; }
+.weapon-list { margin-top: 12px; }
+.weapon-list li { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; gap: 8px 24px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.weapon-list p { max-width: 70ch; line-height: 1.45; }
+.weapon-name { display: flex; align-items: center; gap: 14px; font: 600 20px/1.2 'Barlow Condensed', sans-serif; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.weapon-name:hover { color: var(--accent); }
 .weapon-name .versus-art { flex: none; width: 84px; height: 66px; }
-.weapon-was { color: var(--soft); }
+.buildings h1, .maps h1 { padding: 34px 0 14px; }
+.band h3 { margin-top: 26px; font: 800 26px/1.1 'Big Shoulders Display', sans-serif; }
+.buildings .band h2 { margin-bottom: 16px; }
+.upgrades th:first-child { width: 210px; }
+.upgrades td:nth-child(3) { width: 220px; }
+.upgrades td:nth-child(4) { width: 80px; }
+.trainees { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 32px; }
+.unit > .versus-list { margin-top: 44px; }
+
+.map { margin-top: 48px; }
+.map-view { width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 4px; background: var(--raise); }
+.map-text { display: grid; grid-template-columns: minmax(0, 68ch) minmax(220px, 340px); justify-content: space-between; gap: 24px 56px; margin-top: 20px; }
+.map-text p { margin-top: 10px; }
+.map-lead { font-size: 20px; font-weight: 500; line-height: 1.4; }
+.map-size { color: var(--soft); font-variant-numeric: tabular-nums; }
+.plan-ground { position: relative; }
+.plan-ground img { width: 100%; height: auto; aspect-ratio: 136 / 115; object-fit: fill; border-radius: 4px; }
+.pin { position: absolute; display: grid; place-items: center; width: 14px; height: 14px; border: 2px solid #17100a; border-radius: 50%; translate: -50% -50%; }
+.pin.home { width: 28px; height: 28px; background: #ffc466; color: #17100a; font: 600 17px/1 'Barlow Condensed', sans-serif; }
+.pin.spare { background: #dfe9f7; }
+.pin.bloom { rotate: 45deg; border-radius: 2px; background: #63ffb0; }
+.plan-key { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 18px; }
+.plan-key li { display: flex; align-items: center; gap: 10px; }
+.plan-key .pin { position: static; translate: none; }
 
 @media (max-width: 960px) {
   .nav .nav-title { grid-column: 1 / -1; }
   .nav .nav-pages { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 2px 4px; margin: 6px 0; }
   .nav .nav-pages .nav-page { padding: 8px; }
-  .weapon-table, .weapon-table tbody, .weapon-table tr, .weapon-table th, .weapon-table td { display: block; min-width: 0; }
-  .weapon-table thead { display: none; }
-  .weapon-table tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .weapon-table th:first-child, .weapon-table td { width: auto; padding: 4px 0; border: 0; }
-  .weapon-table td::before { display: block; color: var(--accent); font: 600 16px/1.4 'Barlow Condensed', sans-serif; content: 'What it does now'; }
-  .weapon-table .weapon-was::before { content: 'What was wrong'; }
+  .weapon-list li, .map-text { grid-template-columns: minmax(0, 1fr); }
+  .upgrades { min-width: 620px; }
 }

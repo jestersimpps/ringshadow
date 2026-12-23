@@ -1,5 +1,5 @@
 import { link, still, unitHref } from '@guide/parts'
-import { ALL_UNITS, GUIDE_ONLY, ROSTER, unitOf } from '@guide/roster'
+import { ALL_UNITS, HAS_PROVING_GROUND, ROSTER, unitOf } from '@guide/roster'
 import type { GuideUnit } from '@guide/types'
 import { GUIDE_FACTIONS } from '@guide/world'
 import { meet } from '@render/clash/meet'
@@ -59,7 +59,7 @@ export const clashPage = (): HTMLElement => {
     'article', 'clash',
     el('h1', '', 'Who meets whom'),
     el('p', 'intro', 'Pick any two units to see what happens when they fight. The attacker decides the blow by what is in front of it, and every victim takes a hit in its own way.'),
-    el('div', 'pick-row', picker('First unit', a, (id) => go(id, b.id)), picker('Second unit', b, (id) => go(a.id, id)), GUIDE_ONLY ? null : link('stage-button', `./proving.html?fight=${a.id},${b.id}`, 'Watch this fight')),
+    el('div', 'pick-row', picker('First unit', a, (id) => go(id, b.id)), picker('Second unit', b, (id) => go(a.id, id)), HAS_PROVING_GROUND ? link('stage-button', `./proving.html?fight=${a.id},${b.id}`, 'Watch this fight') : null),
     el('div', 'clash-ways', oneWay(a, b), a === b ? null : oneWay(b, a)),
     el('p', 'more-links', link('more', unitHref(a), `About the ${a.name}`), link('more', unitHref(b), `About the ${b.name}`)),
     el('h2', 'clash-heading', 'Pairs with a moment of their own'),

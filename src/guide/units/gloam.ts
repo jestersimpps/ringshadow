@@ -25,7 +25,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Scuttle', text: 'Five legs, no rhythm, alarming speed.' },
       attack: { name: 'Snap', text: 'Leaps and closes its whole ribcage on the target.' },
-      special: { name: 'Knit', text: 'Curls into a ball. Wounds close when nothing has hit it for five seconds.' },
+      special: { name: 'Hooked Claws', text: 'Up to six of them climb onto a big enemy, where its own guns cannot reach.', upgrade: 'hookedClaws' },
       fall: { name: 'Die', text: 'Flips onto its back and folds up.' },
     },
   },
@@ -39,7 +39,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Prowl', text: 'Heavy shoulders, quills rattling.' },
       attack: { name: 'Volley', text: 'Rolls into a ball with its back to the enemy and throws a fan of quills at ground or air.' },
-      special: { name: 'Regrow', text: 'Crouches while new quills push through the sockets.' },
+      special: { name: 'Barbed Quills', text: 'The quills stay in and hurt the target with every step it walks.', upgrade: 'barbedQuills' },
       fall: { name: 'Die', text: 'Rolls over with its sockets empty and leaking.' },
     },
   },
@@ -67,7 +67,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Lumber', text: 'Walks on its knuckles. The ground notices.' },
       attack: { name: 'Pound', text: 'Rears up and brings everything down at once.' },
-      special: { name: 'Charge', text: 'Lowers the wedge: double speed and half damage taken.' },
+      special: { name: 'Charge', text: 'Lowers the wedge and doubles its speed. Small things are thrown aside, and the first big one takes a double hit.' },
       fall: { name: 'Crack', text: 'The wedge splits before the body stops.' },
     },
   },
@@ -81,7 +81,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Flap', text: 'Four torn wings that never quite agree.' },
       attack: { name: 'Spit', text: 'Curls its tail and sprays slime that splashes.' },
-      special: { name: 'Glide', text: 'Spreads its wings and drifts, tasting the air.' },
+      special: { name: 'Sour Bile', text: 'Its slime eats armour, and now it eats for twice as long.', upgrade: 'sourBile' },
       fall: { name: 'Drop', text: 'Crumples and falls like a wet tent.' },
     },
   },
@@ -95,7 +95,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Crawl', text: 'The legs move in waves from back to front.' },
       attack: { name: 'Devour', text: 'Rears up and falls on its target, mouth first.' },
-      special: { name: 'Shed', text: 'A pouch splits and a live Skitter crawls out. It happens every few seconds in a fight.' },
+      special: { name: 'Undertow', text: 'Dives, and comes up under a spot up to ten tiles away. It swallows up to four small enemies. Kill it within six seconds and they walk out again.' },
       fall: { name: 'Sink', text: 'Settles into the sand and splits along its back.' },
     },
   },
@@ -109,7 +109,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Waddle', text: 'Two short legs and a great deal of sloshing.' },
       attack: { name: 'Burst', text: 'Swells to twice its size and goes off, covering everything near it in bile.' },
-      special: { name: 'Settle', text: 'Squats quietly and waits for company.' },
+      special: { name: 'Breach', text: 'The bile bites hardest into buildings and heavy armour, so it pays to send several at once.' },
       fall: { name: 'Leak', text: 'Shot early, it deflates into a puddle that still burns.' },
     },
   },
@@ -123,7 +123,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Haul', text: 'Throws its two long arms forward, hooks in and drags the bag after them.' },
       attack: { name: 'Latch', text: 'Springs out of the sand, wraps its arms round chest and thighs, and bites in between the shoulders.' },
-      special: { name: 'Bury', text: 'Sinks until only a low hump and two feelers show. It can stay like that for weeks.' },
+      special: { name: 'Ambush', text: 'Buried when it stands still. It springs three tiles onto whatever walks past.' },
       fall: { name: 'Empty', text: 'The arms let go one at a time, and the bag runs out over the sand.' },
     },
   },
@@ -137,7 +137,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Roll', text: 'The knot turns itself inside out to move.' },
       attack: { name: 'Bind', text: 'Throws itself over the target as a net, slowing and draining it.' },
-      special: { name: 'Split', text: 'Becomes two smaller knots that attack separately.' },
+      special: { name: 'Split', text: 'At half health it comes apart into two smaller knots, and both keep fighting.' },
       fall: { name: 'Unravel', text: 'The worms let go of each other.' },
     },
   },
@@ -150,8 +150,8 @@ export const GLOAM: GuideUnit[] = [
     losesTo: [{ id: 'dustrunner', why: 'Inside its arc before it can aim.' }, { id: 'huntmaster', why: 'The lance reaches it between two breaths.' }, { id: 'lighthouse', why: 'Out-gunned by shells that land first.' }],
     actions: {
       move: { name: 'Drag', text: 'Hauls its own throat along like luggage.' },
-      attack: { name: 'Heave', text: 'Swells, leans in and lobs a ball of bile.' },
-      special: { name: 'Sky shot', text: 'Points the throat straight up and spits at flyers.' },
+      attack: { name: 'Heave', text: 'Swells, leans in and lobs a stomachful of bile in a high arc.' },
+      special: { name: 'Sky shot', text: 'Points the throat straight up and sends a fast, narrow stream at flyers.' },
       fall: { name: 'Slump', text: 'The throat falls last and empties itself.' },
     },
   },
@@ -164,8 +164,8 @@ export const GLOAM: GuideUnit[] = [
     losesTo: [{ id: 'slagbarge', why: 'Burns the brood with her.' }, { id: 'harrow', why: 'A tall target for a long bolt.' }, { id: 'kestrel', why: 'The young cannot fly yet.' }],
     actions: {
       move: { name: 'Stalk', text: 'Eight thin legs, placed one at a time.' },
-      attack: { name: 'Drop brood', text: 'Clenches and lets go of three larvae, which attack at once.' },
-      special: { name: 'Nest', text: 'Folds her legs and hatches faster while she cannot move.' },
+      attack: { name: 'Drop brood', text: 'Lets go of three larvae, which run straight at the nearest enemy.' },
+      special: { name: 'Nest', text: 'Folds her legs and hatches three times as fast. She has to stand up again before she can walk.' },
       fall: { name: 'Collapse', text: 'The legs go outwards and the cells empty.' },
     },
   },
@@ -179,7 +179,7 @@ export const GLOAM: GuideUnit[] = [
     actions: {
       move: { name: 'Drift', text: 'Ripples along on warm air, trailing its feelers.' },
       attack: { name: 'Lash', text: 'Whips the barbed curtain down across the ground.' },
-      special: { name: 'Swallow', text: 'Wraps itself around one victim and carries it off.' },
+      special: { name: 'Carry Off', text: 'Wraps one small enemy, flies it back to where the Pall came from and drops it. Hurt the Pall to make it let go.' },
       fall: { name: 'Settle', text: 'The gas goes and it comes down over everything below.' },
     },
   },
