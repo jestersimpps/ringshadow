@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringshadow · Unit study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101217;color:#e2e4e6;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1060px,93%);margin:38px auto 100px}
+header,nav,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1,h2,p{margin:0} h1,h2{font-weight:550;letter-spacing:-.03em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:26px}
+small,.labels{font:600 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:#e6b375}
+p{color:#adb3bd;margin:5px 0 18px}
+button,a,select{background:#202532;border:1px solid #444a55;color:inherit;padding:9px 14px;font:inherit;cursor:pointer;text-decoration:none;border-radius:4px}
+button:hover,a:hover,select:hover{border-color:#e6b375}
+a{background:#efba76;color:#171617;font-weight:600}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);background:#191c24;margin:14px 0 18px;border-block:1px solid #393d46}
+figure{text-align:center;margin:0;padding:16px 0}
+figcaption{color:#b4bdcc;font-size:13px}
+b{display:block;color:#edeff2;font-size:16px}
+i,.still,img{display:block;aspect-ratio:1;margin:auto;max-width:100%;width:176px}
+i{background:url(unit-study/motion.png) no-repeat;background-size:1600% 400%}
+nav{margin:48px 0 6px}
+.row{display:grid;grid-template-columns:1fr repeat(3,1.3fr);text-align:center;align-items:center;gap:8px}
+.row strong{text-align:left;font-weight:550;padding-left:14px}
+.labels{background:#101217;position:sticky;top:0;padding-block:12px;border-bottom:1px solid #454954}
+article{background:#191c24;border-bottom:1px solid #303441;padding-block:10px}
+.still,img{width:168px;object-fit:contain;background-size:600% 700%}
+.before{background-image:url(unit-study/before.png)}
+.after{background-image:url(unit-study/final.png)}
+@media(max-width:650px){.clips{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:repeat(3,1fr)}.row strong{grid-column:1/-1;padding:2px 6px}.labels strong{display:none}.labels{font-size:10px}}
+</style>
+<main>
+<header><div><small>Ringshadow &nbsp; / &nbsp; Art study</small><h1>Units in motion</h1></div>
+<a href="../proving.html?drill=gallop">Run the Gallop drill ↗</a></header>
+<p>Isolated match sprites at working speed and full stride. The drill shows the turns, shadows and tracks on the field.</p>
+<div class="clips"></div>
+<div class="controls"><div><button id="pause">Pause</button> <button id="slow" aria-pressed="false">Half speed</button></div><small>16 samples per cycle</small></div>
+<nav><h2>Concept to battlefield</h2><select aria-label="Filter by faction"><option>All 39 units</option><option>Lamplighters</option><option>Gloam</option><option>Keth</option></select></nav>
+<p>Idle poses with the same facing, team colour and neutral lighting. Each silhouette is enlarged to fit.</p>
+<div class="row labels"><strong>Unit</strong><span>Concept</span><span>Before</span><span>Revised</span></div>
+<section></section>
+</main>
+<script>
+const units=[["sapper","Sapper"],["linesman","Linesman"],["torchbearer","Torchbearer"],["corpsman","Corpsman"],["longlight","Longlight"],["kestrel","Kestrel"],["lighthouse","Lighthouse"],["wirehound","Wirehound"],["dustrunner","Dustrunner"],["skyhook","Skyhook"],["jammer","Jammer"],["bulwark","Bulwark"],["slagbarge","Slagbarge"],["gnaw","Gnaw"],["skitter","Skitter"],["quillback","Quillback"],["dirge","Dirge"],["breaker","Breaker"],["duskwing","Duskwing"],["hunger","Old Hunger"],["grasp","Grasp"],["blister","Blister"],["gullet","Gullet"],["tangle","Tangle"],["matron","Matron"],["pall","Pall"],["bearer","Bearer"],["glaive","Glaive"],["longbow","Longbow"],["caller","Beastcaller"],["harrow","Harrow"],["shrike","Shrike"],["huntmaster","Huntmaster"],["mote","Mote"],["echo","Echo"],["warden","Warden"],["lodestar","Lodestar"],["threshold","Threshold"],["eclipse","Eclipse"]]
+const clips=[['Sapper','Mining',1.5],['Wirehound','Gallop',4.6/1.55],['Skitter','Five-leg stride',3.9/(1.32*.85)],['Breaker','Heavy stride',2.3/1.55]]
+const get=s=>document.querySelector(s)
+get('.clips').innerHTML=clips.map(([name,action],i)=>`<figure><i style="background-position-y:${i*100/3}%"></i><figcaption><b>${name}</b>${action}</figcaption></figure>`).join('')
+const strips=[...document.querySelectorAll('figure i')]
+let elapsed=0, last=performance.now(), speed=1, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function tick(now){
+  if(!paused)elapsed+=Math.min(100,now-last)*speed/1000
+  last=now
+  strips.forEach((s,i)=>s.style.backgroundPositionX=(Math.floor(elapsed*clips[i][2]*16)%16)*100/15+'%')
+  if(!paused)requestAnimationFrame(tick)
+}
+get('#pause').textContent=paused?'Play':'Pause'
+get('#pause').onclick=e=>{
+  paused=!paused
+  e.target.textContent=paused?'Play':'Pause'
+  if(!paused){last=performance.now();requestAnimationFrame(tick)}
+}
+get('#slow').onclick=e=>{
+  speed=speed===1?.5:1
+  e.target.setAttribute('aria-pressed',String(speed===.5))
+  e.target.textContent=speed===1?'Half speed':'Full speed'
+}
+tick(last)
+function list(){
+  const faction=get('select').selectedIndex
+  get('section').innerHTML=units.map(([id,name],i)=>{
+    if(faction&&Math.floor(i/13)!==faction-1)return ''
+    const pos='background-position:'+i%6*20+'% '+Math.floor(i/6)*100/6+'%'
+    return `<article class="row"><strong>${name}</strong><img loading="lazy" src="../art/concepts/cut/${id}.png" alt="${name} concept"><div class="still before" style="${pos}"></div><div class="still after" style="${pos}"></div></article>`
+  }).join('')
+}
+get('select').onchange=list
+list()
+</script>
+</html>

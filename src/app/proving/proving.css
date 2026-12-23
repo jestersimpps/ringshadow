@@ -1,0 +1,21 @@
+.proving { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
+.proving fieldset { display: flex; border: 1px solid var(--line-strong); padding: 0; background: var(--panel-solid); pointer-events: auto; }
+.proving legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.proving button { min-height: 44px; padding: 0 14px; font: 600 17px/1 'Barlow Condensed', sans-serif; color: var(--muted); transition: background 0.12s, color 0.12s; }
+.proving button + button { border-left: 1px solid var(--line); }
+.proving button:hover { color: var(--bone); }
+.proving button[aria-pressed='true'] { background: var(--bone); color: var(--ink); }
+.proving button:disabled { color: var(--muted); opacity: 0.6; }
+.proving .proving-power { background: var(--lamp); color: var(--ink); font-variant-numeric: tabular-nums; }
+.proving .proving-power:hover:not(:disabled) { color: var(--ink); filter: brightness(1.12); }
+.proving .proving-power:disabled { background: none; color: var(--muted); }
+.proving .proving-go { color: var(--bone); }
+.proving select { min-height: 44px; padding: 0 12px; border: 0; background: var(--panel-solid); color: var(--bone); font: 600 17px/1 'Barlow Condensed', sans-serif; pointer-events: auto; }
+.proving > select { border: 1px solid var(--line-strong); }
+.proving fieldset select + select, .proving select + button { border-left: 1px solid var(--line); }
+.proving-powers { flex-wrap: wrap; justify-content: center; }
+.proving-powers[hidden] { display: none; }
+.proving-note { position: fixed; top: 18px; left: 22px; display: grid; gap: 2px; padding: 12px 16px; background: var(--panel-solid); border: 1px solid var(--line); pointer-events: none; }
+.proving-note h1 { font: 900 30px/1 'Big Shoulders Display', sans-serif; }
+.proving-note p { color: var(--muted); font-size: 15px; }
+.proving-note output { font: 500 15px/1.4 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; color: var(--bone); }

@@ -1,0 +1,467 @@
+{
+ "hulltower": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "canalrow": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "bathhouse": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "cranehomes": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "ferrymarket": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "cisterns": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "boxflats": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "signalmast": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "pumphall": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "bellshrine": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "tramstop": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "netloft": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "stall": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "soupcart": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "buoylamp": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "tramcar": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "cablepole": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "anchorheap": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "kiosks": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "filterheap": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "bollards": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "rowboats": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "barricade": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "deadcar": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "ropecoil": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "crateshards": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "papers": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "floats": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "brickspill": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "plates": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "weeds": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "bellwood": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "coilroot": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "shelfcap": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "brokenlens": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "starpillar": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "podgrove": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "fig": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "glassfan": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "bamboo": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "gatehouse": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "springrock": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "fallentrunk": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "gasholder": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "viaduct": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "glasshouse": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "engine": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "foundry": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "arcade": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "fern": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "lanternfruit": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "mothwood": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "sporecups": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "plumfern": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "violetreed": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "thornvine": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "slate": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "brassarc": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "flowers": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "bigleaf": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "orchids": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "treefern": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "pitcher": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "mossrock": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "glassbits": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "valve": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "chainlink": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "coalcart": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "gearheap": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "boiler": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "pipes": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "barrels": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "railpile": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "rubble": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "handcart": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "fence": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "gaslamp": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "statue": {
+  "kind": "small",
+  "pivot": 0.15
+ },
+ "lace": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "cap": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "spire": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "palm": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "jungle": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "crag": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "tenement": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "factory": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "clocktower": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "arch": {
+  "kind": "giants",
+  "pivot": 0.2
+ },
+ "iron": {
+  "kind": "deposits",
+  "pivot": 0.36
+ },
+ "vent": {
+  "kind": "deposits",
+  "pivot": 0.351
+ },
+ "oilstain": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 143
+ },
+ "wavecover": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 67
+ },
+ "siltdrift": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 193
+ },
+ "pavecrack": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 176
+ },
+ "tilespill": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 126
+ },
+ "fadedring": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 143
+ },
+ "cablesnake": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 185
+ },
+ "netscrap": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 118
+ },
+ "longgrate": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 126
+ },
+ "raindish": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 134
+ },
+ "glowmoss": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 109
+ },
+ "orbitslab": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 143
+ },
+ "stillpool": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 151
+ },
+ "lilypool": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 160
+ },
+ "leafdrift": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 126
+ },
+ "fusedsand": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 168
+ },
+ "redroots": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 151
+ },
+ "sootdrift": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 151
+ },
+ "potholes": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 126
+ },
+ "ironcover": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 76
+ },
+ "brickscatter": {
+  "kind": "flat",
+  "pivot": 0,
+  "wide": 126
+ }
+}

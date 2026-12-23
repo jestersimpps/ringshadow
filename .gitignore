@@ -1,0 +1,35 @@
+node_modules
+dist
+.DS_Store
+dist-guide
+dist-site
+.vercel
+
+# Local assistant settings and hook state
+.claude/
+.codex/
+.messages/
+DISCUSSION.md
+/AGENTS.md
+/CLAUDE.md
+
+# Intermediate unit renders, caches and logs
+/art/source/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example
+
+# Earlier versions of repainted art
+/art/concepts/sites_turned/
+/art/biomes/places/first/
+
+# One book per unit for the proving ground, rebuilt from art/packed by `npm run sprites`
+/public/art/sprites/*
+!/public/art/sprites/company*
+!/public/art/sprites/sites*
+!/public/art/sprites/scenery*
+!/public/art/sprites/places*
+!/public/art/sprites/effects*

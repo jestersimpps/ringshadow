@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light and shadow · Ringshadow</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #eee8dd; background: #101417; font: 16px/1.5 system-ui, sans-serif }
+  main { width: min(940px,94%); margin: clamp(14px,4vh,50px) auto }
+  header, nav, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem }
+  header, footer { justify-content: space-between }
+  h1 { font: 500 clamp(30px,5vw,49px)/1.1 Georgia,serif; margin: .35em 0 }
+  small, output { color: #edbd79; text-transform: uppercase; font: 600 12px monospace; letter-spacing: .15em }
+  a { color: #efc889; text-underline-offset: .26em }
+  nav { border-bottom: 1px solid #494644; margin-bottom: 14px }
+  button { color: #bbbcbf; background: none; font: inherit; cursor: pointer; border: 0; padding: 8px 0; border-bottom: 2px solid transparent }
+  button[aria-pressed=true], button:hover { color: #ffd698; border-color: currentColor }
+  figure { margin: 0; position: relative; --split: 38%; isolation: isolate; overflow: hidden }
+  img { display: block; width: 100%; aspect-ratio: 7/4 }
+  #before, input { position: absolute; inset: 0 }
+  #before { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
+  input { margin: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y }
+  figure:focus-within { outline: 2px solid #ffd698; outline-offset: 3px }
+  i { position: absolute; height: 100%; width: 1px; background: #ffe4b9; top: 0; left: var(--split) }
+  i::after { content: '‹ ›'; white-space: pre; position: absolute; top: 50%; left: 0; transform: translate(-50%,-50%); color: #ffe4b9; background: #101417e6; border: 1px solid; border-radius: 50%; padding: 0 8px; font: 20px/32px system-ui }
+  p { color: #cac9c6; margin: .85em 0 }
+  footer { margin-top: 20px; font-size: 14px; color: #a4a9ad }
+  @media (max-width: 520px) { nav { gap: 0 14px } button { font-size: 14px } }
+</style>
+<main>
+  <small>Ringshadow / Field study</small>
+  <header><h1>Light and shadow</h1><a href="/proving.html?drill=siege">Play Siege ↗</a></header>
+  <nav aria-label="Scenes"></nav>
+  <figure>
+    <img id="after" alt="">
+    <img id="before" alt="">
+    <i aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="38" aria-label="Amount of the original scene visible">
+  </figure>
+  <header><button id="old">← Before</button><output></output><button id="new">After →</button></header>
+  <p aria-live="polite"></p>
+  <footer><span>Drag across the game frame or use the arrow keys to compare.</span><a href="interaction-ratings.html">Combat ratings ↗</a></footer>
+</main>
+<script>
+  const scenes = [
+    ['grove', 'Grove', 'Long Shadow', 'Look down the cliff face. The violet caps and blue branches cast separate pools of color, with deep shade at the roots.'],
+    ['city', 'Foundry', 'Trivium', 'Warm windows pick out the entrances between factory walls. The clock towers cast long shadows across the streets.'],
+    ['oasis', 'Palms', 'Glass Canyon', 'The palms cast their own silhouettes over the ledge. Warm patches of light break up the cool shadows under the canopy.'],
+    ['base', 'Landing', 'Long Shadow', 'The light at the entrance reaches the workers. The blue pool on the right comes from a vent.'],
+    ['siege', 'Siege', 'Proving Ground', 'Each soldier carries a lamp. Where the lights overlap, the brightest one sets the intensity so you can still see the paving.', 'lamplighters.png'],
+    ['linesman', 'Linesman', 'Proving Ground', 'A brass lantern hangs from the pack. Its position follows the painted animation frame by frame.', 'linesman-lamp.png']
+  ]
+  const get = selector => document.querySelector(selector)
+  const slider = get('input')
+  function split(value) {
+    slider.value = value
+    get('figure').style.setProperty('--split', slider.value + '%')
+  }
+  slider.oninput = () => split(slider.value)
+  get('#old').onclick = () => split(100)
+  get('#new').onclick = () => split(0)
+  for (const [id, label, map, caption, image] of scenes) {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = () => {
+      for (const item of get('nav').children) item.setAttribute('aria-pressed', String(item === button))
+      get('#after').src = image || 'lighting/after-' + id + '.webp'
+      get('#before').src = 'lighting/before-' + id + '.webp'
+      get('#after').alt = label + ' with new lighting'
+      get('#before').alt = label + ' with original lighting'
+      get('output').textContent = map
+      get('p').textContent = caption
+    }
+    get('nav').append(button)
+  }
+  get('nav button').click()
+</script>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Siege · Ringshadow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0e1014;
+      color: #f1e7d7;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(1152px, 96vw, calc((100svh - 200px) * 1.778));
+      min-width: min(96vw, 680px);
+      margin: clamp(16px, 4vh, 58px) auto;
+    }
+    header,
+    footer,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 4px 0;
+    }
+    small,
+    .label {
+      font:
+        600 12px/1.6 ui-monospace,
+        monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #d9ab70;
+    }
+    button,
+    a {
+      font: inherit;
+      font-size: 14px;
+      color: #e4dac9;
+      text-decoration: none;
+    }
+    button {
+      border: 1px solid #494644;
+      padding: 8px 14px;
+      cursor: pointer;
+      background: transparent;
+      border-radius: 4px;
+    }
+    button[aria-pressed='true'] {
+      background: #e5ba7e;
+      color: #171419;
+      border-color: #e5ba7e;
+    }
+    button:hover,
+    a:hover {
+      border-color: #e5ba7e;
+      text-decoration: underline;
+    }
+    figure {
+      margin: 18px 0 12px;
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      --split: 42%;
+      outline: 1px solid #55504a;
+      background: #20212a;
+    }
+    img,
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      display: block;
+    }
+    #before {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+    input {
+      cursor: ew-resize;
+      opacity: 0;
+      touch-action: pan-y;
+    }
+    figure:focus-within {
+      outline: 2px solid #ecc890;
+    }
+    .label {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      background: #0d0e10dd;
+      color: #f6ecd9;
+    }
+    .old {
+      left: 10px;
+    }
+    .new {
+      right: 10px;
+    }
+    i {
+      position: absolute;
+      left: var(--split);
+      background: #f8e6bf;
+      width: 2px;
+      inset-block: 0;
+      box-shadow: 0 0 4px #000;
+      pointer-events: none;
+    }
+    i:after {
+      content: '‹ ›';
+      white-space: pre;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 1px solid #f8e6bf;
+      border-radius: 50%;
+      background: #151519ee;
+      color: #f8e6bf;
+      font: 22px/38px system-ui;
+      text-align: center;
+      width: 38px;
+    }
+    footer {
+      color: #b9b4ae;
+      font-size: 14px;
+    }
+    a {
+      color: #e5ba7e;
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>Ringshadow / Proving Ground</small>
+        <h1>Siege</h1>
+      </div>
+      <nav aria-label="Battle moment">
+        <button aria-pressed="true" data-frame="">3.8 s · First clash</button>
+        <button aria-pressed="false" data-frame="-late">10.5 s · Fallen units</button>
+      </nav>
+    </header>
+    <figure>
+      <img id="after" alt="Updated siege with darker blood trails and varied falls" src="siege/polished.png" />
+      <img id="before" alt="Original siege at the same instant" src="siege/previous.png" />
+      <span class="label old">Before</span><span class="label new">After</span>
+      <i aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="42" aria-label="Percentage of original frame visible" />
+    </figure>
+    <footer><span>Drag the divider or use the arrow keys to compare.</span><a href="../proving.html">Play the siege ↗</a></footer>
+  </main>
+  <script>
+    if (location.protocol === "file:") document.querySelector("footer a").hidden = true
+    const range = document.querySelector('input')
+    function split() {
+      document.querySelector('figure').style.setProperty('--split', range.value + '%')
+      document.querySelector('.old').hidden = range.valueAsNumber < 14
+      document.querySelector('.new').hidden = range.valueAsNumber > 86
+    }
+    range.addEventListener('input', split)
+    split()
+    const buttons = document.querySelectorAll('button')
+    for (const button of buttons)
+      button.addEventListener('click', () => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button))
+        const suffix = button.dataset.frame + '.png'
+        document.querySelector('#before').src = 'siege/previous' + suffix
+        document.querySelector('#after').src = 'siege/polished' + suffix
+      })
+  </script>
+</html>

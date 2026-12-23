@@ -1,0 +1,17 @@
+{
+  "floodlamp": {
+    "across": -0.001,
+    "up": 1.294,
+    "ahead": 0.992
+  },
+  "stalk": {
+    "across": 0.0,
+    "up": 0.64,
+    "ahead": 0.777
+  },
+  "totem": {
+    "across": 0.001,
+    "up": 1.219,
+    "ahead": 0.445
+  }
+}
