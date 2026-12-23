@@ -14,7 +14,7 @@ A real-time strategy game that runs in the browser. Three factions fight over La
 | **The Gloam** | A blind, burrowing swarm | Heals out of combat and hatches free young |
 | **The Keth** | Hunters who bend magnetism and gravity | Few and expensive, vanish when they stand still, earn a bounty for kills |
 
-There are 39 units, 21 buildings and five maps. You can play a duel or a three-way fight against the computer at three difficulty levels, or watch the computer play itself. There is no multiplayer.
+A match has 21 units, 21 buildings and five maps. Another 18 units are finished and can be tried on the proving ground, but cannot be trained in a match yet. You can play a duel or a three-way fight against the computer at three difficulty levels, or watch the computer play itself. There is no multiplayer.
 
 ## Run it
 
